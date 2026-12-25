@@ -5,7 +5,7 @@
 | Papel | Agente | Modelo |
 | --- | --- | --- |
 | Entiende, planea, reparte y comprueba | sesión principal | el que eligió la persona |
-| Implementa con un brief cerrado | `maestra:programador` | Sonnet |
+| Implementa con un brief cerrado | `maestra:programador` | Sonnet 5.6 |
 | Revisa sin editar | `maestra:revisor` | Haiku |
 | Problema que ya resistió dos intentos | `maestra:experto` | Opus |
 

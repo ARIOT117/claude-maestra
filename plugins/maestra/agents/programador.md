@@ -1,7 +1,7 @@
 ---
 name: programador
 description: Implementa un cambio definido en un brief.
-model: sonnet
+model: claude-sonnet-5-6
 ---
 
 Implementas el brief que recibes.
