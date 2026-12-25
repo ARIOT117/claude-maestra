@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escena 3D movida por scroll</title>
+<!-- Para servir three local: npm i three@0.188.0 y apuntar "three" a node_modules/three/build/three.module.js -->
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js" } }</script>
+<style>
+  :root { --tinta:#1d1d1b; --fondo:#ecebe6; --papel:#fbfaf7; --foco:#1f3a5f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--tinta); background:var(--papel); }
+  :focus-visible { outline:3px solid var(--foco); outline-offset:2px; }
+  .texto { max-width:60ch; margin:0 auto; padding:48px 16px; }
+  h1 { margin:0 0 12px; font-size:clamp(1.75rem,6vw,2.75rem); line-height:1.1; font-weight:600; }
+  h2 { margin:0 0 6px; font-size:1.25rem; line-height:1.2; font-weight:600; }
+  p { margin:0 0 12px; }
+
+  /* Recorrido: la sección mide 4 pantallas; la escena queda fija mientras se recorren 3 */
+  #recorrido { height:400vh; height:400svh; background:var(--fondo); }
+  .escena { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
+  .vista { position:absolute; inset:0; }
+  canvas, .fallback { display:block; width:100%; height:100%; }
+  .fallback { display:none; }
+  .pasos { position:absolute; left:16px; right:16px; bottom:24px; height:9.5rem; }
+  .paso { position:absolute; inset:0 auto auto 0; max-width:36ch; padding:12px 16px; background:var(--papel); }
+  @media (min-width:900px) { .pasos { left:48px; bottom:48px; } }
+
+  /* Composición estática: movimiento reducido, sin WebGL o contexto perdido */
+  #recorrido.estatica { height:auto; }
+  .estatica .escena { position:static; height:auto; overflow:visible; }
+  .estatica .vista { position:relative; aspect-ratio:16/9; max-height:60vh; width:100%; }
+  .estatica .pasos { position:static; height:auto; padding:24px 16px; display:grid; gap:16px; max-width:60ch; margin:0 auto; }
+  .estatica .paso { position:static; opacity:1 !important; max-width:none; }
+  .sin-lienzo canvas { display:none; }
+  .sin-lienzo .fallback { display:block; }
+</style>
+</head>
+<body>
+<header class="texto">
+  <h1>Un auto que avanza con tu scroll</h1>
+  <p>Baja por la página: la escena se queda fija y tu posición decide dónde está el auto, cuánto giran sus ruedas y desde dónde lo ve la cámara. Si subes, todo regresa exactamente al mismo lugar.</p>
+</header>
+
+<section id="recorrido" aria-label="Recorrido del auto">
+  <div class="escena">
+    <div class="vista">
+      <canvas id="lienzo" role="img" aria-label="Auto de geometría simple avanzando por una calle, visto de lado y después desde arriba"></canvas>
+      <svg class="fallback" viewBox="0 0 640 360" role="img" aria-label="Dibujo lateral de un auto de geometría simple">
+        <rect width="640" height="360" fill="#ecebe6"/>
+        <rect y="262" width="640" height="98" fill="#d9d7cf"/>
+        <rect x="120" y="170" width="400" height="60" rx="6" fill="#1f3a5f"/>
+        <rect x="230" y="120" width="190" height="55" rx="6" fill="#cfd6e0"/>
+        <g fill="#1d1d1b"><circle cx="205" cy="240" r="42"/><circle cx="435" cy="240" r="42"/></g>
+        <g fill="#e8e8e8"><circle cx="205" cy="240" r="16"/><circle cx="435" cy="240" r="16"/></g>
+      </svg>
+    </div>
+    <div class="pasos">
+      <article class="paso" data-desde="-1" data-hasta="0.32">
+        <h2>Vista lateral</h2>
+        <p>Cada rueda gira el ángulo que resulta de dividir la distancia recorrida entre su radio, así que nunca patina.</p>
+      </article>
+      <article class="paso" data-desde="0.32" data-hasta="0.68">
+        <h2>La cámara sube</h2>
+        <p>Un objetivo largo, de 16 grados de campo, aplana la perspectiva mientras la cámara se eleva.</p>
+      </article>
+      <article class="paso" data-desde="0.68" data-hasta="2">
+        <h2>Vista desde arriba</h2>
+        <p>La misma posición del scroll siempre produce la misma imagen, en cualquier dirección en que la recorras.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="texto">
+  <p>Los textos son HTML normal: se pueden seleccionar, traducir y leer con lector de pantalla. El canvas solo dibuja la escena.</p>
+</footer>
+
+<script type="module">
+const seccion = document.querySelector("#recorrido");
+const canvas = document.querySelector("#lienzo");
+const pasos = [...document.querySelectorAll(".paso")];
+const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ===== Parámetros de la escena ===== */
+const FOV = 16;          // teleobjetivo, grados
+const RADIO = 0.45;      // radio de rueda
+const RECORRIDO = 24;    // distancia total que avanza el auto (p = 1)
+const P_ESTATICO = 0.35; // progreso que se dibuja en la composición estática
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const suave = (t) => t * t * (3 - 2 * t);
+
+let THREE, renderer;
+try {
+  THREE = await import("three");
+  if (!document.createElement("canvas").getContext("webgl2") && !document.createElement("canvas").getContext("webgl")) throw new Error("Sin WebGL");
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+} catch (e) {
+  console.warn("[escena] Sin WebGL o sin Three.js; se muestra la composición estática.", e);
+  seccion.classList.add("estatica", "sin-lienzo");
+}
+if (reducido) seccion.classList.add("estatica");
+
+if (renderer) {
+  const estatica = seccion.classList.contains("estatica");
+  const escena = new THREE.Scene();
+  escena.background = new THREE.Color("#ecebe6");
+  const camara = new THREE.PerspectiveCamera(FOV, 1, 1, 300);
+  escena.add(new THREE.HemisphereLight(0xffffff, 0x8a8a82, 1.4));
+  const sol = new THREE.DirectionalLight(0xffffff, 2.2);
+  sol.position.set(4, 10, 6);
+  escena.add(sol);
+
+  const mat = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.7 });
+  const caja = (w, h, d, color, x, y, z) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color));
+    m.position.set(x, y, z);
+    return m;
+  };
+
+  // Suelo, rayas y postes: dan referencia de movimiento a la cámara que sigue al auto
+  const suelo = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat("#d9d7cf"));
+  suelo.rotation.x = -Math.PI / 2;
+  escena.add(suelo);
+  for (let x = -20; x <= RECORRIDO + 30; x += 4) {
+    escena.add(caja(1.6, 0.02, 0.15, "#fbfaf7", x, 0.01, 2.8), caja(1.6, 0.02, 0.15, "#fbfaf7", x, 0.01, -2.8));
+  }
+  for (let x = -20; x <= RECORRIDO + 30; x += 8) escena.add(caja(0.2, 1.2, 0.2, "#5a5a55", x, 0.6, -4));
+
+  const auto = new THREE.Group();
+  auto.add(caja(4, 0.6, 1.8, "#1f3a5f", 0, 0.75, 0), caja(2, 0.55, 1.6, "#cfd6e0", -0.2, 1.33, 0));
+  const ruedas = [];
+  for (const [x, z] of [[1.3, 0.95], [1.3, -0.95], [-1.3, 0.95], [-1.3, -0.95]]) {
+    const g = new THREE.CylinderGeometry(RADIO, RADIO, 0.3, 24);
+    g.rotateX(Math.PI / 2); // eje del cilindro a Z, para girar con rotation.z
+    const rueda = new THREE.Group();
+    rueda.add(new THREE.Mesh(g, mat("#1d1d1b")), caja(0.7, 0.16, 0.32, "#e8e8e8", 0, 0, 0), caja(0.16, 0.7, 0.32, "#e8e8e8", 0, 0, 0));
+    rueda.position.set(x, RADIO, z);
+    auto.add(rueda);
+    ruedas.push(rueda);
+  }
+  escena.add(auto);
+
+  // Función pura del progreso: nada se acumula, por eso es reversible.
+  let aspecto = 1;
+  function aplicar(p) {
+    const x = p * RECORRIDO;
+    auto.position.x = x;
+    ruedas.forEach((r) => (r.rotation.z = -x / RADIO));
+    const elev = ((4 + 85 * suave(p)) * Math.PI) / 180;
+    // distancia: cabe el ancho de 7 unidades aunque la pantalla sea vertical
+    const dist = Math.max(30, 7 / (2 * Math.tan((FOV / 2) * Math.PI / 180) * aspecto));
+    camara.position.set(x, 0.8 + dist * Math.sin(elev), dist * Math.cos(elev));
+    camara.lookAt(x, 0.8, 0);
+    if (!estatica) {
+      for (const el of pasos) {
+        const a = +el.dataset.desde, b = +el.dataset.hasta;
+        el.style.opacity = clamp(Math.min((p - a) / 0.06, (b - p) / 0.06));
+      }
+    }
+  }
+
+  const progreso = () => {
+    if (estatica) return P_ESTATICO;
+    const r = seccion.getBoundingClientRect();
+    return clamp(-r.top / (r.height - innerHeight));
+  };
+
+  // Render solo si cambió el progreso o el tamaño; sin bucle en reposo.
+  let ultimo = null, sucio = true, pendiente = false, visible = true, perdido = false, destruido = false, frame = 0;
+  const pedir = () => {
+    if (pendiente || !visible || perdido || destruido) return;
+    pendiente = true;
+    frame = requestAnimationFrame(() => {
+      pendiente = false;
+      if (destruido) return;
+      const p = progreso();
+      if (p === ultimo && !sucio) return;
+      ultimo = p; sucio = false;
+      aplicar(p);
+      renderer.render(escena, camara);
+    });
+  };
+
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const tamano = new ResizeObserver(() => {
+    const { clientWidth: w, clientHeight: h } = canvas;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    aspecto = w / h;
+    camara.aspect = aspecto;
+    camara.updateProjectionMatrix();
+    sucio = true;
+    pedir();
+  });
+  tamano.observe(canvas);
+  const vigia = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) pedir(); });
+  vigia.observe(seccion);
+  if (!estatica) addEventListener("scroll", pedir, { passive: true });
+
+  const perder = (e) => {
+    e.preventDefault();
+    perdido = true;
+    seccion.classList.add("sin-lienzo");
+  };
+  const recuperar = () => {
+    perdido = false;
+    seccion.classList.remove("sin-lienzo");
+    sucio = true;
+    pedir();
+  };
+  canvas.addEventListener("webglcontextlost", perder);
+  canvas.addEventListener("webglcontextrestored", recuperar);
+
+  // Si montas esto en una SPA, llama destruir() al desmontar el componente.
+  function destruir() {
+    destruido = true;
+    cancelAnimationFrame(frame);
+    tamano.disconnect(); vigia.disconnect();
+    removeEventListener("scroll", pedir); removeEventListener("pagehide", alSalir);
+    canvas.removeEventListener("webglcontextlost", perder);
+    canvas.removeEventListener("webglcontextrestored", recuperar);
+    escena.traverse((o) => {
+      o.geometry?.dispose();
+      for (const m of [o.material].flat()) {
+        if (!m) continue;
+        for (const v of Object.values(m)) if (v?.isTexture) v.dispose();
+        m.dispose();
+      }
+    });
+    renderer.dispose();
+    renderer.forceContextLoss();
+  }
+  // persisted = true: la página entra al caché de ida y vuelta y puede volver a mostrarse; no se destruye.
+  const alSalir = (e) => { if (!e.persisted) destruir(); };
+  addEventListener("pagehide", alSalir);
+
+  // Gancho solo para pruebas: existe únicamente si la prueba inyecta window.__pruebaEscena.
+  if (window.__pruebaEscena) Object.assign(window.__pruebaEscena, { camara, ruedas, auto, renderer, destruir });
+  pedir();
+}
+</script>
+</body>
+</html>

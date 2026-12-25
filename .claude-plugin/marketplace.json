@@ -1,0 +1,388 @@
+{
+  "name": "claude-maestra",
+  "description": "Kit de Claude Code: diseño, seguridad, 3D y entrega, con terceros fijados a commits revisados.",
+  "owner": {
+    "name": "ARIOT117",
+    "url": "https://github.com/ARIOT117"
+  },
+  "plugins": [
+    {
+      "name": "maestra",
+      "description": "Skill maestra: elige la herramienta correcta para diseño, seguridad, 3D y entrega, e instala el núcleo revisado.",
+      "source": "./plugins/maestra",
+      "category": "nucleo",
+      "license": "MIT"
+    },
+    {
+      "name": "superpowers",
+      "description": "Método de trabajo: aclarar, planear, probar, depurar y revisar.",
+      "source": {
+        "source": "github",
+        "repo": "obra/superpowers",
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
+      },
+      "homepage": "https://github.com/obra/superpowers",
+      "category": "nucleo",
+      "license": "MIT"
+    },
+    {
+      "name": "ponytail",
+      "description": "El cambio más pequeño que resuelve la tarea completa.",
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail",
+        "sha": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
+      },
+      "homepage": "https://github.com/DietrichGebert/ponytail",
+      "category": "nucleo",
+      "license": "MIT"
+    },
+    {
+      "name": "impeccable",
+      "description": "Auditoría y pulido de interfaces.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/pbakaus/impeccable.git",
+        "path": "plugin",
+        "sha": "dfc1d237aa85aace4f0a0b5d3dfd14a41626803a"
+      },
+      "homepage": "https://github.com/pbakaus/impeccable",
+      "category": "nucleo",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "emil",
+      "description": "Movimiento y detalle de interfaz (selección de 6 skills de Emil Kowalski).",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/emilkowalski/skills.git",
+        "path": "skills",
+        "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+      },
+      "homepage": "https://github.com/emilkowalski/skills",
+      "category": "nucleo",
+      "license": "MIT",
+      "skills": [
+        "./emil-design-eng",
+        "./animate",
+        "./review-animations",
+        "./gestures",
+        "./break-ui",
+        "./mobile-native"
+      ]
+    },
+    {
+      "name": "frontend-design",
+      "description": "Construcción de interfaces con carácter propio.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/claude-plugins-official.git",
+        "path": "plugins/frontend-design",
+        "sha": "c9308d8f85c0dd11919e9c9620743e5246980241"
+      },
+      "homepage": "https://github.com/anthropics/claude-plugins-official",
+      "category": "nucleo",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "security-guidance",
+      "description": "Avisos de seguridad mientras Claude edita código.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/claude-plugins-official.git",
+        "path": "plugins/security-guidance",
+        "sha": "c9308d8f85c0dd11919e9c9620743e5246980241"
+      },
+      "homepage": "https://github.com/anthropics/claude-plugins-official",
+      "category": "nucleo"
+    },
+    {
+      "name": "security-audit",
+      "description": "Auditoría de seguridad por fases con verificación independiente.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/cloudflare/security-audit-skill.git",
+        "path": "skills",
+        "sha": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f"
+      },
+      "homepage": "https://github.com/cloudflare/security-audit-skill",
+      "category": "nucleo",
+      "license": "MIT",
+      "skills": [
+        "./security-audit"
+      ]
+    },
+    {
+      "name": "playwright",
+      "description": "Navegador real para probar y capturar la app.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/claude-plugins-official.git",
+        "path": "external_plugins/playwright",
+        "sha": "c9308d8f85c0dd11919e9c9620743e5246980241"
+      },
+      "homepage": "https://github.com/anthropics/claude-plugins-official",
+      "category": "nucleo"
+    },
+    {
+      "name": "img2threejs",
+      "description": "De una foto a un modelo Three.js editable.",
+      "source": {
+        "source": "github",
+        "repo": "img2threejs/img2threejs",
+        "sha": "d4a67955a83f4b8c9a2a4da02fe9443f13c560e4"
+      },
+      "homepage": "https://github.com/img2threejs/img2threejs",
+      "category": "3d",
+      "license": "Apache-2.0",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "threejs-skills",
+      "description": "Referencias de Three.js por tema.",
+      "source": {
+        "source": "github",
+        "repo": "CloudAI-X/threejs-skills",
+        "sha": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6"
+      },
+      "homepage": "https://github.com/CloudAI-X/threejs-skills",
+      "category": "3d",
+      "license": "MIT",
+      "skills": "./skills/"
+    },
+    {
+      "name": "gsap-skills",
+      "description": "Skills oficiales de GSAP y ScrollTrigger.",
+      "source": {
+        "source": "github",
+        "repo": "greensock/gsap-skills",
+        "sha": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+      },
+      "homepage": "https://github.com/greensock/gsap-skills",
+      "category": "3d",
+      "license": "MIT"
+    },
+    {
+      "name": "mcp-for-blender",
+      "description": "Controla Blender desde Claude. Ejecuta Python en tu equipo.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/ahujasid/mcp-for-blender.git",
+        "path": "integrations/claude/mcp-for-blender",
+        "sha": "ed60f22a78d1a30e57178622092dcb6bda0fa9e6"
+      },
+      "homepage": "https://github.com/ahujasid/mcp-for-blender",
+      "category": "blender",
+      "license": "GPL-3.0"
+    },
+    {
+      "name": "sculta",
+      "description": "Experimental: modelado 3D ligero para agentes. Proyecto muy nuevo.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/wrong-nebula/sculta.git",
+        "path": "skills",
+        "sha": "1c43ab1ed3bb613529f3b2ba2b8e09e61aabb2d6"
+      },
+      "homepage": "https://github.com/wrong-nebula/sculta",
+      "category": "experimental",
+      "license": "GPL-3.0",
+      "skills": [
+        "./sculta"
+      ]
+    },
+    {
+      "name": "hyperframes",
+      "description": "Video hecho con HTML.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/heygen-com/hyperframes.git",
+        "path": "skills",
+        "sha": "49676f4f307de7d522c847b69579f7a23184429b"
+      },
+      "homepage": "https://github.com/heygen-com/hyperframes",
+      "category": "video",
+      "license": "Apache-2.0",
+      "skills": [
+        "./hyperframes",
+        "./hyperframes-cli",
+        "./hyperframes-registry",
+        "./media-use",
+        "./reverse-any-video",
+        "./style-sampling",
+        "./figma",
+        "./slideshow",
+        "./remotion-to-hyperframes"
+      ]
+    },
+    {
+      "name": "remotion",
+      "description": "Video con React. Revisa la licencia de Remotion si eres empresa.",
+      "source": {
+        "source": "github",
+        "repo": "remotion-dev/claude-code-plugin",
+        "sha": "64def5e630b63ded243e90bbf5f93fa7f066c4fb"
+      },
+      "homepage": "https://github.com/remotion-dev/claude-code-plugin",
+      "category": "video"
+    },
+    {
+      "name": "earshot",
+      "description": "Efectos de sonido generados con código.",
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/earshot",
+        "sha": "613c86743cc912c1dbbbf7a8c54ac472184b5b05"
+      },
+      "homepage": "https://github.com/Leonxlnx/earshot",
+      "category": "video",
+      "license": "MIT"
+    },
+    {
+      "name": "gamedev-unity",
+      "description": "Selección de skills para Unity.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
+        "path": "skills/unity",
+        "sha": "2edd54a2af7234030770e862b155057df79988be"
+      },
+      "homepage": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "category": "juegos",
+      "license": "Apache-2.0",
+      "skills": [
+        "./unity-csharp-scripting",
+        "./unity-input-system",
+        "./unity-physics",
+        "./unity-animation",
+        "./unity-scriptableobjects",
+        "./unity-tilemap-2d",
+        "./unity-navmesh",
+        "./unity-build-pipeline"
+      ]
+    },
+    {
+      "name": "gamedev-godot",
+      "description": "Selección de skills para Godot.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
+        "path": "skills/godot",
+        "sha": "2edd54a2af7234030770e862b155057df79988be"
+      },
+      "homepage": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "category": "juegos",
+      "license": "Apache-2.0",
+      "skills": [
+        "./godot-gdscript",
+        "./godot-nodes-scenes",
+        "./godot-signals-groups",
+        "./godot-2d-movement",
+        "./godot-physics",
+        "./godot-ui-control",
+        "./godot-animation",
+        "./godot-shaders",
+        "./godot-3d-essentials",
+        "./godot-export"
+      ]
+    },
+    {
+      "name": "godogen",
+      "description": "Construye juegos completos con Godot. Algunos recursos usan APIs de pago.",
+      "source": {
+        "source": "github",
+        "repo": "htdt/godogen",
+        "sha": "07eaa1d11e82dc15bfdee1fcda994ec09cb6d965"
+      },
+      "homepage": "https://github.com/htdt/godogen",
+      "category": "juegos",
+      "license": "MIT",
+      "skills": "./skills/"
+    },
+    {
+      "name": "seo",
+      "description": "Auditoría SEO técnica, local y de contenido.",
+      "source": {
+        "source": "github",
+        "repo": "AgriciDaniel/claude-seo",
+        "sha": "63e1a5905c709e2149f0143d6c29b67892baa140"
+      },
+      "homepage": "https://github.com/AgriciDaniel/claude-seo",
+      "category": "negocio",
+      "license": "MIT"
+    },
+    {
+      "name": "marketing",
+      "description": "Selección: conversión, textos, precios, oferta y contenido.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/coreyhaines31/marketingskills.git",
+        "path": "skills",
+        "sha": "52e78c716af775e50b80f72025413872aa0b09b5"
+      },
+      "homepage": "https://github.com/coreyhaines31/marketingskills",
+      "category": "negocio",
+      "license": "MIT",
+      "skills": [
+        "./cro",
+        "./copywriting",
+        "./pricing",
+        "./offers",
+        "./content-strategy",
+        "./customer-research",
+        "./site-architecture"
+      ]
+    },
+    {
+      "name": "expo",
+      "description": "Skills oficiales de Expo y EAS.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/expo/skills.git",
+        "path": "plugins/expo",
+        "sha": "759923e0f388dbdab41d014a47fbf87a74bf6621"
+      },
+      "homepage": "https://github.com/expo/skills",
+      "category": "movil",
+      "license": "MIT"
+    },
+    {
+      "name": "taste-skill",
+      "description": "Alternativa de dirección de arte. Consume muchos tokens.",
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/taste-skill",
+        "sha": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb"
+      },
+      "homepage": "https://github.com/Leonxlnx/taste-skill",
+      "category": "diseno-alternativo",
+      "license": "MIT"
+    },
+    {
+      "name": "hallmark",
+      "description": "Alternativa de diseño con catálogo de temas.",
+      "source": {
+        "source": "github",
+        "repo": "Nutlope/hallmark",
+        "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+      },
+      "homepage": "https://github.com/Nutlope/hallmark",
+      "category": "diseno-alternativo",
+      "license": "MIT"
+    },
+    {
+      "name": "unslop",
+      "description": "Alternativa para rehacer interfaces genéricas.",
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop",
+        "sha": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd"
+      },
+      "homepage": "https://github.com/heydamir/unslop",
+      "category": "diseno-alternativo",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

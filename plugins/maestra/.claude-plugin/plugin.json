@@ -1,0 +1,29 @@
+{
+  "name": "maestra",
+  "version": "0.1.0",
+  "description": "Skill maestra para Claude Code: diseño, seguridad, 3D y entrega.",
+  "author": {
+    "name": "ARIOT117",
+    "url": "https://github.com/ARIOT117"
+  },
+  "homepage": "https://github.com/ARIOT117/claude-maestra",
+  "repository": "https://github.com/ARIOT117/claude-maestra",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "diseño",
+    "seguridad",
+    "3d",
+    "español"
+  ],
+  "dependencies": [
+    "superpowers",
+    "ponytail",
+    "impeccable",
+    "emil",
+    "frontend-design",
+    "security-guidance",
+    "security-audit",
+    "playwright"
+  ]
+}

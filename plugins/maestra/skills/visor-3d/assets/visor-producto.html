@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto compacto de colección, Modelo A</title>
+<style>
+  :root { --tinta:#1d1d1b; --suave:#5a5a55; --fondo:#fbfaf7; --foco:#1f3a5f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--tinta); background:var(--fondo); }
+  main { max-width:1200px; margin:0 auto; padding:16px; display:grid; gap:24px; grid-template-columns:minmax(0,1fr); }
+  @media (min-width:900px) { main { grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:48px; padding:48px 32px; align-items:start; } }
+  :focus-visible { outline:3px solid var(--foco); outline-offset:2px; }
+
+  /* Escenario 3D */
+  #escenario { position:relative; aspect-ratio:1/1; background:#ecebe6; border-radius:6px; overflow:hidden; }
+  #escenario > img, #escenario > model-viewer { position:absolute; inset:0; width:100%; height:100%; }
+  @media (min-width:600px) { #escenario { aspect-ratio:4/3; } }
+  #poster { object-fit:contain; }
+  model-viewer { --poster-color:transparent; background:transparent; touch-action:pan-y; }
+  model-viewer:focus-visible { outline-offset:-3px; }
+  [data-estado="listo"] > #poster, [data-estado="sin-webgl"] > model-viewer, [data-estado="error"] > model-viewer { display:none; }
+  #mensaje { position:absolute; left:0; right:0; bottom:0; padding:8px 12px; background:rgba(251,250,247,.92); font-size:.875rem; display:none; }
+  [data-estado="cargando"] #mensaje, [data-estado="error"] #mensaje, [data-estado="sin-webgl"] #mensaje { display:block; }
+  #barra { display:none; width:100%; height:4px; margin-top:6px; accent-color:var(--foco); }
+  [data-estado="cargando"] #barra { display:block; }
+
+  /* Controles */
+  .grupo { border:0; margin:0 0 20px; padding:0; min-width:0; }
+  .grupo legend { padding:0; margin-bottom:8px; font-weight:600; }
+  .fila { display:flex; flex-wrap:wrap; gap:8px; }
+  button { font:inherit; color:var(--tinta); background:#fff; border:1px solid var(--tinta); border-radius:4px; padding:8px 12px; min-height:44px; cursor:pointer; }
+  button:hover { background:#f0eee8; }
+  .color[aria-pressed="true"] { box-shadow:inset 0 0 0 2px var(--tinta); font-weight:600; }
+  .color i { display:inline-block; width:16px; height:16px; margin-right:8px; vertical-align:-3px; border:1px solid var(--tinta); border-radius:50%; }
+  #camara { display:none; }
+  [data-estado="listo"] ~ aside #camara { display:block; }
+  .ayuda { color:var(--suave); font-size:.875rem; }
+  .solo-lector { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+  /* Ficha */
+  h1 { margin:0 0 8px; font-size:clamp(1.5rem,5vw,2.25rem); line-height:1.15; font-weight:600; }
+  .precio { margin:16px 0 0; font-size:1.5rem; font-weight:600; }
+  .nota { margin:0 0 16px; color:var(--suave); font-size:.875rem; }
+  .accion { background:var(--tinta); color:#fff; width:100%; font-weight:600; }
+  .accion:hover { background:#000; }
+  @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div id="escenario" data-estado="espera">
+    <img id="poster" alt="" width="960" height="720">
+    <model-viewer camera-controls touch-action="pan-y" shadow-intensity="1" environment-image="neutral"
+                  min-camera-orbit="auto 0deg auto" tabindex="0">
+      <div slot="progress-bar"></div>
+      <button slot="ar-button" type="button" style="position:absolute;right:12px;top:12px">Ver en tu espacio</button>
+    </model-viewer>
+    <div id="mensaje"><span id="texto-mensaje">Cargando modelo 3D…</span><progress id="barra" max="100" value="0"></progress></div>
+  </div>
+
+  <aside>
+    <h1>Auto compacto de colección, Modelo A</h1>
+    <p>Carrocería pintada, cristales y llantas de aleación. Pieza de ejemplo para esta plantilla.</p>
+    <p class="precio">$1,850.00 MXN</p>
+    <p class="nota">Precio de ejemplo: es un dato ficticio de la plantilla.</p>
+
+    <fieldset class="grupo" id="colores" hidden>
+      <legend>Color: <span id="color-actual"></span></legend>
+      <div class="fila" id="lista-colores"></div>
+    </fieldset>
+
+    <fieldset class="grupo" id="camara">
+      <legend>Vista del modelo</legend>
+      <div class="fila">
+        <button type="button" data-vista="frente">Frente</button>
+        <button type="button" data-vista="lado">Lado</button>
+        <button type="button" data-vista="arriba">Arriba</button>
+        <button type="button" data-vista="reiniciar">Reiniciar</button>
+      </div>
+      <p class="ayuda">Con teclado, en el visor: flechas para girar, Re Pág y Av Pág para acercar o alejar.</p>
+    </fieldset>
+
+    <button type="button" class="accion">Agregar al carrito (ejemplo)</button>
+  </aside>
+  <p id="vivo" class="solo-lector" role="status" aria-live="polite"></p>
+</main>
+
+<script type="module">
+/* ===== CONFIG: lo único que se adapta por proyecto ===== */
+const CONFIG = {
+  GLB: "ejemplo/producto.glb",
+  POSTER: "ejemplo/producto.webp",
+  ALT: "Auto compacto de colección en color rojo, visto en tres cuartos.",
+  MATERIAL_COLOR: "Pintura", // nombre exacto del material (en Blender: nombre del material) que cambia de color
+  COLORES: [
+    { nombre: "Rojo cardenal", hex: "#b3201b" },
+    { nombre: "Azul marino", hex: "#1f3a5f" },
+    { nombre: "Verde bosque", hex: "#2f5d46" },
+    { nombre: "Gris grafito", hex: "#2b2b2e" },
+    { nombre: "Marfil", hex: "#e8e2d0" },
+  ],
+  AR: false, // true requiere HTTPS y un GLB pensado para AR
+};
+// Para servirlo local: npm i @google/model-viewer@4.4.0 y apuntar aquí a node_modules/@google/model-viewer/dist/model-viewer.min.js
+const MODEL_VIEWER_URL = "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js";
+/* Orbitas: theta (alrededor) phi (desde arriba) radio ("auto" = encuadre completo) */
+const VISTAS = { frente: "90deg 75deg auto", lado: "0deg 75deg auto", arriba: "0deg 1deg auto", reiniciar: "40deg 72deg auto" };
+/* ======================================================= */
+
+const $ = (s) => document.querySelector(s);
+const escenario = $("#escenario"), mv = $("model-viewer"), vivo = $("#vivo");
+const estado = (e) => (escenario.dataset.estado = e);
+const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+$("#poster").src = CONFIG.POSTER;
+$("#poster").alt = CONFIG.ALT;
+mv.setAttribute("alt", CONFIG.ALT); // nombre accesible desde el inicio, antes de cargar el visor
+mv.setAttribute("aria-label", CONFIG.ALT);
+
+function fallo(texto, detalle) {
+  console.warn("[visor-3d]", texto, detalle ?? "");
+  $("#texto-mensaje").textContent = texto + " Te mostramos la imagen del producto.";
+  estado("error");
+}
+
+function hayWebGL() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch { return false; }
+}
+
+if (!hayWebGL()) {
+  $("#texto-mensaje").textContent = "Tu navegador no puede mostrar el modelo 3D. Te mostramos la imagen del producto.";
+  estado("sin-webgl");
+} else {
+  // Carga diferida: ni el script del visor ni el GLB se piden hasta que el escenario está por verse.
+  new IntersectionObserver((entradas, obs) => {
+    if (!entradas[0].isIntersecting) return;
+    obs.disconnect();
+    iniciar();
+  }, { rootMargin: "200px" }).observe(escenario);
+}
+
+async function iniciar() {
+  estado("cargando");
+  try { await import(MODEL_VIEWER_URL); } catch (e) { return fallo("No se pudo cargar el visor 3D.", e); }
+
+  mv.setAttribute("camera-orbit", VISTAS.reiniciar);
+  if (CONFIG.AR) mv.setAttribute("ar", ""), mv.setAttribute("ar-modes", "webxr scene-viewer quick-look");
+  else mv.querySelector('[slot="ar-button"]').remove();
+  if (reducido) {
+    mv.setAttribute("interaction-prompt", "none");
+    mv.setAttribute("interpolation-decay", "1");
+  } else {
+    mv.setAttribute("auto-rotate", "");
+  }
+
+  mv.addEventListener("progress", (e) => {
+    if (escenario.dataset.estado !== "cargando") return;
+    const p = Math.round(e.detail.totalProgress * 100);
+    $("#barra").value = p;
+    $("#texto-mensaje").textContent = `Cargando modelo 3D… ${p} %`;
+  });
+  mv.addEventListener("error", (e) => fallo("No se pudo cargar el modelo 3D.", e.detail));
+  mv.addEventListener("load", alCargar, { once: true });
+  // Al tocar o arrastrar, la autorrotación se detiene para siempre.
+  mv.addEventListener("camera-change", (e) => {
+    if (e.detail.source === "user-interaction") mv.removeAttribute("auto-rotate");
+  });
+  mv.src = CONFIG.GLB;
+}
+
+function alCargar() {
+  estado("listo");
+  const materiales = mv.model.materials;
+  const material = materiales.find((m) => m.name === CONFIG.MATERIAL_COLOR);
+  if (material) colores(material);
+  else console.warn(`[visor-3d] No existe el material "${CONFIG.MATERIAL_COLOR}". Disponibles: ${materiales.map((m) => m.name).join(", ")}`);
+}
+
+function colores(material) {
+  const lista = $("#lista-colores");
+  const botones = CONFIG.COLORES.map(({ nombre, hex }) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "color";
+    b.innerHTML = "<i></i>";
+    b.firstChild.style.background = hex;
+    b.append(nombre);
+    b.onclick = () => elegir(b, nombre, hex);
+    return b;
+  });
+  const elegir = (b, nombre, hex) => {
+    material.pbrMetallicRoughness.setBaseColorFactor(hex);
+    botones.forEach((x) => x.setAttribute("aria-pressed", x === b));
+    $("#color-actual").textContent = nombre;
+    vivo.textContent = `Color: ${nombre}`;
+  };
+  lista.append(...botones);
+  elegir(botones[0], CONFIG.COLORES[0].nombre, CONFIG.COLORES[0].hex);
+  $("#colores").hidden = false;
+}
+
+document.querySelectorAll("[data-vista]").forEach((b) => {
+  b.onclick = () => {
+    mv.cameraOrbit = VISTAS[b.dataset.vista];
+    mv.fieldOfView = "auto";
+    mv.cameraTarget = "auto auto auto";
+    if (reducido) mv.jumpCameraToGoal();
+    vivo.textContent = `Vista: ${b.textContent.toLowerCase()}`;
+  };
+});
+</script>
+</body>
+</html>
