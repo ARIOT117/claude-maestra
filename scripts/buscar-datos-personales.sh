@@ -41,7 +41,7 @@ buscar() {
     m=${x#*:*:}; if [ -n "$(filtrar "$nombre" "$m")" ]; then echo "  archivo ${x%%:*}:$(echo "${x#*:}" | cut -d: -f1): $(ver "$m" "$mask")"; fi
   done > "$T/o"
   { grep -aE"$i" -e "$re" "$T/anadidas" 2>/dev/null || true; } | while IFS="$TAB" read -r h f l; do
-    printf '%s\n' "$l" | grep -aoE"$i" -e "$re" | while IFS= read -r m; do
+    { printf '%s\n%s\n' "$l" "$f" | grep -aoE"$i" -e "$re" || true; } | while IFS= read -r m; do
       if [ -n "$(filtrar "$nombre" "$m")" ]; then echo "  historial $h $f: $(ver "$m" "$mask")"; fi
     done
   done >> "$T/o"
