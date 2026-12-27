@@ -30,4 +30,29 @@ Este repo enlaza estas herramientas; no copia su código. Gracias a sus autores.
 | hallmark | https://github.com/Nutlope/hallmark | MIT | `04977e15f3df` |
 | unslop | https://github.com/heydamir/unslop | CC-BY-4.0 | `7b01aa91a3f0` |
 
+## `configuracion/`
+
+Se instalan desde su repo, sin copiar su código aquí.
+
+| Qué | Proyecto | Licencia |
+| --- | --- | --- |
+| pr-review-toolkit, skill-creator, frontend-design, security-guidance, pyright-lsp, clangd-lsp | https://github.com/anthropics/claude-plugins-official | Apache-2.0 |
+| superpowers | https://github.com/obra/superpowers | MIT |
+| vercel | https://github.com/vercel/vercel-plugin | Apache-2.0 |
+| warp | https://github.com/warpdotdev/claude-code-warp | MIT |
+| claude-mem | https://github.com/thedotmack/claude-mem | Apache-2.0 |
+| headroom | https://github.com/MWEJ/claude-code-headroom | MIT |
+| claude-council | https://github.com/hex/claude-marketplace | MIT |
+| ui-ux-pro-max | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | MIT |
+| cloudflare | https://github.com/cloudflare/skills | Apache-2.0 |
+| remotion | https://github.com/remotion-dev/claude-code-plugin | Sin licencia detectada |
+| hyperframes, taste-skill, hallmark | Ver la tabla de arriba | |
+| shadcn | https://github.com/shadcn-ui/ui | MIT |
+| find-skills | https://github.com/vercel-labs/skills | MIT |
+| investigate-first, lean-build, verify-and-stop | https://github.com/juliusbrussee/caveman | MIT |
+| humanizer-es | https://github.com/jaimeberdejo/humanizer-es | MIT |
+| technical-documentation | https://github.com/dsebastien/technical-documentation-skill | Apache-2.0 |
+| thermo-nuclear-code-quality-review | https://github.com/cursor/plugins (`cursor-team-kit`) | MIT |
+| Skills sueltas de Emil Kowalski | https://github.com/emilkowalski/skills | MIT |
+
 Las guías propias resumen prácticas públicas y las fuentes citadas en cada archivo.

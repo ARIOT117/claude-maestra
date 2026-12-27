@@ -1,0 +1,23 @@
+# skills sueltas de terceros. No se copian aquí: instalar.sh las baja de su repo en el commit fijado.
+# nombre  repositorio  ruta  commit  licencia
+animate-expo emilkowalski/skills skills/animate-expo 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c MIT
+animation-performance emilkowalski/skills skills/animation-performance 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c MIT
+animation-vocabulary emilkowalski/skills skills/animation-vocabulary 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c MIT
+apple-design emilkowalski/skills skills/apple-design 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c MIT
+ask-emil emilkowalski/skills skills/ask-emil 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c MIT
+ask-sonner emilkowalski/skills skills/ask-sonner 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c MIT
+choreograph emilkowalski/skills skills/choreograph 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c MIT
+find-animation-opportunities emilkowalski/skills skills/find-animation-opportunities 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c MIT
+improve-animations emilkowalski/skills skills/improve-animations 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c MIT
+learn-taste emilkowalski/skills skills/learn-taste 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c MIT
+pick-ui-library emilkowalski/skills skills/pick-ui-library 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c MIT
+prototype emilkowalski/skills skills/prototype 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c MIT
+remove-animations emilkowalski/skills skills/remove-animations 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c MIT
+shadcn shadcn-ui/ui skills/shadcn 4233ed1caded8c38f4bc14b14afe1f93ebcaf966 MIT
+find-skills vercel-labs/skills skills/find-skills 773fb2c7bbf16781670a3520affc4abd0c6151ae MIT
+investigate-first juliusbrussee/caveman skills/investigate-first 82864c8f4c9a5eb5551ab0cdd6da52014832e3c5 MIT
+lean-build juliusbrussee/caveman skills/lean-build 82864c8f4c9a5eb5551ab0cdd6da52014832e3c5 MIT
+verify-and-stop juliusbrussee/caveman skills/verify-and-stop 82864c8f4c9a5eb5551ab0cdd6da52014832e3c5 MIT
+humanizer-es jaimeberdejo/humanizer-es . b87ab524174b433b1abb37ba346e2b0e08e52758 MIT
+technical-documentation dsebastien/technical-documentation-skill skills/technical-documentation 19dd53184ef2755504d985d68f98ff73b05cacda Apache-2.0
+thermo-nuclear-code-quality-review cursor/plugins cursor-team-kit/skills/thermo-nuclear-code-quality-review 3f7f415a493a0d5d42c8a178469f0146e8e7f6a1 MIT

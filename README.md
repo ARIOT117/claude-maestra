@@ -17,6 +17,22 @@ Abre una sesión nueva y escribe `/maestra:configurar`. Es opcional: revisa tu e
 
 Después trabaja normal: «hazme la portada de mi cafetería», «quiero que el cliente gire el producto», «revisa mi app antes de lanzarla».
 
+## Mi configuración completa
+
+`configuracion/` deja otro equipo trabajando igual: reglas globales, el equipo de modelos (skill `jerarquia-modelos` y sus tres agentes), plugins encendidos o apagados y las skills sueltas de terceros. Necesitas Claude Code, Node y git.
+
+```
+git clone https://github.com/ARIOT117/claude-maestra
+bash claude-maestra/configuracion/instalar.sh --simular
+bash claude-maestra/configuracion/instalar.sh
+```
+
+- No pisa tu `CLAUDE.md`, tus skills ni tus agentes: si ya existen y son distintos, avisa y los deja.
+- Los plugins sí quedan encendidos o apagados como dice [`plugins.txt`](configuracion/plugins.txt), aunque antes los tuvieras de otra forma.
+- Las skills de [`skills.txt`](configuracion/skills.txt) se bajan de su repo en un commit fijado; aquí no hay copia. A `thermo-nuclear-code-quality-review` se le quita `disable-model-invocation` para que Claude pueda usarla solo.
+- Varios plugins de `plugins.txt` son de otros autores, no están fijados a un commit y no pasaron por la revisión descrita en [Seguridad](#seguridad). Lee la lista antes de instalar.
+- Para la memoria de proyecto, escribe la carpeta de tu bóveda de Obsidian en `~/.claude/obsidian-vault-path`.
+
 ## Qué trae
 
 **Skills propias**
@@ -67,7 +83,7 @@ bash ../claude-maestra/scripts/instalar.sh --paquete 3d
 
 ## Seguridad
 
-- Cada herramienta ajena está fijada a un commit. No cambia hasta que este catálogo la actualice.
+- Cada herramienta ajena del catálogo está fijada a un commit (los plugins de `configuracion/plugins.txt` no). No cambia hasta que este catálogo la actualice.
 - Se escanearon las skills del núcleo y de los paquetes con [SkillSpector](https://github.com/NVIDIA/SkillSpector) y se revisaron a mano hooks, servidores MCP y hallazgos altos del núcleo. En los paquetes grandes (HyperFrames, Expo, SEO) solo se leyó una muestra. Eso reduce el riesgo; no lo elimina ni equivale a una auditoría.
 - Taste y Hallmark están en el catálogo como alternativas, pero su escaneo no terminó. Revísalas antes de instalarlas.
 - Impeccable descarga su motor la primera vez y comprueba su hash.
