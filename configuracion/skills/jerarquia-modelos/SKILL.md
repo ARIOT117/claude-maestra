@@ -1,6 +1,6 @@
 ---
 name: jerarquia-modelos
-description: "Reparto de trabajo entre modelos en tareas de programación de varios pasos: Opus piensa, Sonnet programa, Haiku comprueba y Opus en limpio revisa lo delicado. Úsala también si piden trabajar «en equipo», «con jerarquía» o cuando un modelo no puede con algo."
+description: "Úsala ANTES de la primera edición de código cuando la tarea cree una función, sección, formulario, página o app, o vaya a tocar 3 archivos o más. Reparte el trabajo: Opus planea, Sonnet programa, Haiku comprueba y Opus en limpio revisa lo delicado. También si piden trabajar «en equipo», «con jerarquía» o cuando un modelo no puede con algo. No para un texto, un color o un arreglo claro."
 ---
 
 # Jerarquía de modelos: Opus piensa · Sonnet programa · Haiku comprueba
@@ -16,6 +16,13 @@ description: "Reparto de trabajo entre modelos en tareas de programación de var
 | Último recurso | **Fable**, `medium` | `fable-experto` |
 
 ## Primero mide la tarea
+
+Antes de la primera edición escribe una línea: `Tamaño: <chico|mediano|grande>[, delicado] → <quién programa>`.
+
+- Es mediano o más si crea una función, sección o formulario, o si toca 3 archivos o más. Ahí **programa Sonnet, no Opus**. «Yo lo hago más rápido» no es motivo para saltarlo.
+- Si empezó chico y creció, detente al tercer archivo, vuelve a medir y pasa lo que falta a Sonnet.
+- Que esta skill esté instalada es la petición del usuario de usar estos agentes: no hace falta que los pida en cada tarea. Si dice que no quiere agentes, manda eso.
+- Para programar usa `sonnet-programador`, no `general-purpose` ni otro agente de programación parecido.
 
 Cada agente gasta cupo aparte y arranca sin contexto. Delegar lo mismo no lo hace mejor. Lo que sí ayuda es que revise alguien que no vio cómo se hizo.
 

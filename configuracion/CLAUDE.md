@@ -2,10 +2,10 @@
 
 ## Equipo de modelos
 
-En tareas de programación de varios pasos usa la skill `jerarquia-modelos`. Manda sobre el reparto del kit `maestra`.
+Antes de la primera edición de código, si la tarea crea una función, sección, formulario, página o app, o toca 3 archivos o más, carga la skill `jerarquia-modelos` y escribe `Tamaño: … → quién programa`. Pido expresamente usar estos agentes, sin que lo repita en cada tarea. Manda sobre el reparto del kit `maestra` y de superpowers.
 
 - **Opus** (sesión principal) piensa, planea, decide el diseño y comprueba. Lo chico lo hace solo.
-- **`sonnet-programador`** implementa lo mediano y lo grande con un brief cerrado.
+- **`sonnet-programador`** implementa lo mediano y lo grande con un brief cerrado. Opus no lo programa por su cuenta ni usa `general-purpose` para eso.
 - **`haiku-revisor`** corre pruebas y compara con el brief en tareas grandes.
 - **`maestra:seguridad`** revisa siempre que se toque dinero, cuentas, permisos o datos personales.
 - **`fable-experto`** solo si Opus falló dos veces y el usuario dijo que sí en ese momento.
