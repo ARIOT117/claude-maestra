@@ -23,6 +23,8 @@ Este repo enlaza estas herramientas; no copia su código. Gracias a sus autores.
 | gamedev-unity | https://github.com/gamedev-skills/awesome-gamedev-agent-skills | Apache-2.0 | `2edd54a2af72` |
 | gamedev-godot | https://github.com/gamedev-skills/awesome-gamedev-agent-skills | Apache-2.0 | `2edd54a2af72` |
 | godogen | https://github.com/htdt/godogen | MIT | `07eaa1d11e82` |
+| supabase | https://github.com/supabase/agent-skills | MIT | `c9be0e931b79` |
+| mercadopago | https://github.com/mercadopago/mercadopago-claude-marketplace | Apache-2.0 | `9255c20421a8` |
 | seo | https://github.com/AgriciDaniel/claude-seo | MIT | `63e1a5905c70` |
 | marketing | https://github.com/coreyhaines31/marketingskills | MIT | `52e78c716af7` |
 | expo | https://github.com/expo/skills | MIT | `759923e0f388` |
@@ -54,5 +56,12 @@ Se instalan desde su repo, sin copiar su código aquí.
 | technical-documentation | https://github.com/dsebastien/technical-documentation-skill | Apache-2.0 |
 | thermo-nuclear-code-quality-review | https://github.com/cursor/plugins (`cursor-team-kit`) | MIT |
 | Skills sueltas de Emil Kowalski | https://github.com/emilkowalski/skills | MIT |
+
+## Archivos incluidos
+
+| Qué | Autor | Licencia |
+| --- | --- | --- |
+| Corben y Cabin (`ejemplo-cafe/fuentes`) | Vernon Adams; The Cabin Project Authors | OFL 1.1, incluida junto a cada fuente |
+| Taza del ejemplo | Render propio hecho con `generar-taza.py` | MIT |
 
 Las guías propias resumen prácticas públicas y las fuentes citadas en cada archivo.

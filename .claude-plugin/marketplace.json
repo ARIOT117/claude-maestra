@@ -302,6 +302,35 @@
       "skills": "./skills/"
     },
     {
+      "name": "supabase",
+      "description": "Skills oficiales de Supabase: base de datos, sesión, RLS y buenas prácticas de Postgres.",
+      "source": {
+        "source": "github",
+        "repo": "supabase/agent-skills",
+        "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7"
+      },
+      "homepage": "https://github.com/supabase/agent-skills",
+      "category": "backend",
+      "license": "MIT",
+      "skills": [
+        "./skills/supabase",
+        "./skills/supabase-postgres-best-practices"
+      ]
+    },
+    {
+      "name": "mercadopago",
+      "description": "Plugin oficial de Mercado Pago: cobros, webhooks, pruebas y revisión. Se conecta a su servidor.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mercadopago/mercadopago-claude-marketplace.git",
+        "path": "plugins/mercadopago",
+        "sha": "9255c20421a844f6893bc767b519edf4d2e05b8f"
+      },
+      "homepage": "https://github.com/mercadopago/mercadopago-claude-marketplace",
+      "category": "pagos",
+      "license": "Apache-2.0"
+    },
+    {
       "name": "seo",
       "description": "Auditoría SEO técnica, local y de contenido.",
       "source": {
@@ -315,7 +344,7 @@
     },
     {
       "name": "marketing",
-      "description": "Selección: conversión, textos, precios, oferta y contenido.",
+      "description": "Selección: conversión, textos, precios, oferta, contenido y psicología de compra.",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/coreyhaines31/marketingskills.git",
@@ -332,7 +361,8 @@
         "./offers",
         "./content-strategy",
         "./customer-research",
-        "./site-architecture"
+        "./site-architecture",
+        "./marketing-psychology"
       ]
     },
     {

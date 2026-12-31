@@ -1,7 +1,9 @@
 ---
 name: revisor
-description: Revisa un cambio terminado sin editarlo.
+description: Corre las verificaciones de un cambio terminado y lo compara con el brief, sin editarlo. Para dinero, cuentas, permisos o datos usa seguridad.
 model: haiku
+effort: medium
+maxTurns: 25
 tools: Read, Grep, Glob, Bash
 ---
 

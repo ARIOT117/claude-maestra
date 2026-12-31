@@ -15,15 +15,16 @@ Lee el proyecto antes de preguntar. Pregunta solo lo que cambie el resultado y n
 
 | Encargo | Responsable | Apoyo, solo si hace falta |
 | --- | --- | --- |
-| Pantalla, landing, marca o rediseño | `direccion-visual` | `frontend-design` construye, `emil` afina movimiento, `impeccable` audita |
+| Pantalla, landing, marca, efecto ligero o rediseño | `direccion-visual` | `frontend-design` construye, `emil` afina movimiento, `impeccable` audita |
 | Producto 3D, visor, escena con scroll | `visor-3d` | paquete `3d`; `blender` para modelar |
-| API, datos, permisos, pagos, despliegue | `entrega-segura` | `security-audit` antes de lanzar |
+| API, datos, reservas, pagos, cuentas, despliegue | `entrega-segura` | paquete `backend` o `pagos`; agente `maestra:seguridad`; `security-audit` antes de lanzar |
 | Error con causa desconocida | `superpowers:systematic-debugging` | |
 | Función nueva con varias piezas | `superpowers:brainstorming` y después un plan | `trabajo` más abajo |
 | Video, demo, sonido | paquete `video` | `entrega-segura` prepara datos de prueba |
 | Videojuego | paquete `juegos`, solo el motor que se usa | `visor-3d` si es web |
 | Google, textos, precios, conversión | paquete `negocio` | `direccion-visual` para la página |
 | App móvil Expo o React Native | paquete `movil` | `emil` (`gestures`, `mobile-native`) |
+| La conversación ya no rinde, o se cierra una tarea larga | `relevo` | `/clear` |
 
 `ponytail` acompaña cualquier cambio de código: solo lo necesario.
 

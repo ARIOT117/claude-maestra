@@ -1,13 +1,13 @@
 # plugin@marketplace  repositorio-del-marketplace  estado (on|off)
 superpowers@claude-plugins-official anthropics/claude-plugins-official off
-pr-review-toolkit@claude-plugins-official anthropics/claude-plugins-official on
+pr-review-toolkit@claude-plugins-official anthropics/claude-plugins-official off
 security-guidance@claude-plugins-official anthropics/claude-plugins-official off
-vercel@claude-plugins-official anthropics/claude-plugins-official on
+vercel@claude-plugins-official anthropics/claude-plugins-official off
 warp@claude-code-warp warpdotdev/claude-code-warp on
-claude-mem@thedotmack thedotmack/claude-mem on
+claude-mem@thedotmack thedotmack/claude-mem off
 headroom@claude-code-headroom MWEJ/claude-code-headroom on
 remotion@remotion remotion-dev/claude-code-plugin off
-claude-council@hex-plugins hex/claude-marketplace on
+claude-council@hex-plugins hex/claude-marketplace off
 pyright-lsp@claude-plugins-official anthropics/claude-plugins-official off
 clangd-lsp@claude-plugins-official anthropics/claude-plugins-official off
 taste-skill@taste-skill Leonxlnx/taste-skill off

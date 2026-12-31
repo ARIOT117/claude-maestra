@@ -1,6 +1,6 @@
 ---
 name: visor-3d
-description: Visor 3D de producto, cambio de color y escenas Three.js con scroll: «que el cliente gire el producto», «muestra este GLB». Use for 3D product viewers, GLB, model-viewer, scroll 3D. No para video ni impresión 3D.
+description: "Visor 3D de producto, cambio de color y escenas Three.js con scroll: «que el cliente gire el producto», «muestra este GLB». Use for 3D product viewers, GLB, model-viewer, scroll 3D. No para video ni impresión 3D."
 ---
 
 # 3D en la web que ayuda a decidir

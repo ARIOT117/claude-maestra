@@ -6,7 +6,7 @@ MK_NAME=claude-maestra
 ORIGEN=${MAESTRA_ORIGEN:-ARIOT117/claude-maestra}
 AQUI=$(cd "$(dirname "$0")" && pwd)
 export MK="$AQUI/../.claude-plugin/marketplace.json"
-PAQUETES="3d blender experimental video juegos negocio movil"
+PAQUETES="3d blender experimental video juegos backend pagos negocio movil"
 
 ayuda() {
   cat <<AYUDA
@@ -55,7 +55,7 @@ if [ "$REVISAR" = 1 ]; then
   echo "Programa   Estado  Para qué"
   for linea in "claude|todo (obligatorio)" "node|todo: este script lee el marketplace con node" \
     "uv|revisar-skill.sh y algunos MCP (paquetes blender, experimental)" "ffmpeg|paquete video" \
-    "blender|paquete blender" "python3|paquete blender y herramientas de apoyo"; do
+    "blender|paquete blender" "python3|paquetes blender y pagos, y herramientas de apoyo"; do
     c=${linea%%|*}
     if command -v "$c" >/dev/null 2>&1; then e=ok; else e=falta; fi
     printf '%-10s %-7s %s\n' "$c" "$e" "${linea#*|}"

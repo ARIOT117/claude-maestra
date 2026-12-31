@@ -1,6 +1,10 @@
 # Claude Maestra
 
-Un kit para Claude Code que decide qué herramienta usar en diseño, seguridad, 3D y entrega, en vez de tener treinta skills compitiendo entre sí.
+Un kit para Claude Code que decide qué herramienta usar en diseño, backend, seguridad y entrega, en vez de tener treinta skills compitiendo entre sí. Reparte el trabajo entre modelos y avisa cuándo conviene hacer `/clear`.
+
+![Página de ejemplo de una cafetería: taza de peltre azul con vapor sobre rojo de cocina, en computadora y celular](docs/cafe.webp)
+
+La página de arriba es la [muestra incluida](plugins/maestra/skills/direccion-visual/assets/ejemplo-cafe/index.html). El vapor se mueve, responde al cursor y pesa unos 10 KB, sin librerías.
 
 *[English summary below](#english)*
 
@@ -15,7 +19,14 @@ claude plugin install maestra@claude-maestra
 
 Abre una sesión nueva y escribe `/maestra:configurar`. Es opcional: revisa tu equipo y propone ajustes sin aplicar nada por su cuenta.
 
-Después trabaja normal: «hazme la portada de mi cafetería», «quiero que el cliente gire el producto», «revisa mi app antes de lanzarla».
+Después trabaja normal: «hazme la portada de mi cafetería y que salga humo del café», «necesito una agenda de citas», «quiero cobrar en línea», «revisa mi app antes de lanzarla».
+
+### Actualizar
+
+```
+claude plugin marketplace update claude-maestra
+claude plugin update maestra@claude-maestra
+```
 
 ## Mi configuración completa
 
@@ -28,6 +39,9 @@ bash claude-maestra/configuracion/instalar.sh
 ```
 
 - No pisa tu `CLAUDE.md`, tus skills ni tus agentes: si ya existen y son distintos, avisa y los deja.
+- Con `--actualizar` renueva `jerarquia-modelos` y sus agentes. Lo anterior queda en `~/.claude/respaldo-maestra/`. Tu `CLAUDE.md` nunca se toca.
+- Está pensado para un plan con cupo corto. claude-mem, claude-council, vercel y pr-review-toolkit vienen apagados: juntos suman unos 9,600 tokens fijos por sesión, según `claude plugin details`. Para usarlos en un proyecto: `claude plugin enable vercel@claude-plugins-official --scope local`.
+- Las skills de [`skills-manuales.txt`](configuracion/skills-manuales.txt) siguen disponibles con `/nombre`, pero ya no se cargan solas. Se cambia en `/skills`.
 - Los plugins sí quedan encendidos o apagados como dice [`plugins.txt`](configuracion/plugins.txt), aunque antes los tuvieras de otra forma.
 - Las skills de [`skills.txt`](configuracion/skills.txt) se bajan de su repo en un commit fijado; aquí no hay copia. A `thermo-nuclear-code-quality-review` se le quita `disable-model-invocation` para que Claude pueda usarla solo.
 - Varios plugins de `plugins.txt` son de otros autores, no están fijados a un commit y no pasaron por la revisión descrita en [Seguridad](#seguridad). Lee la lista antes de instalar.
@@ -40,12 +54,26 @@ bash claude-maestra/configuracion/instalar.sh
 | Skill | Para qué |
 | --- | --- |
 | `maestra` | Elige la ruta y evita que dos skills opinen de lo mismo |
-| `direccion-visual` | Decide composición, color, tipografía y movimiento. Incluye las señales típicas de diseño hecho con IA |
+| `direccion-visual` | Decide composición, color, tipografía y movimiento a partir del giro del negocio. Trae cinco efectos ligeros (vapor, humo, brasas, polvo y agua) y las señales típicas de diseño hecho con IA |
 | `visor-3d` | Dos plantillas probadas: visor de producto y escena movida por scroll |
-| `entrega-segura` | Permisos, datos, lista de lanzamiento con cómo comprobar cada punto, despliegue |
+| `entrega-segura` | Qué usar según el proyecto, reservas sin traslapes para Supabase, pagos, cuentas, permisos, datos, lista de lanzamiento con cómo comprobar cada punto, despliegue |
+| `relevo` | Deja una nota corta para seguir en una conversación limpia |
 | `configurar` | Ajuste inicial, solo cuando la llamas |
 
-También tres agentes: `programador`, `revisor` y `experto`.
+**Agentes**
+
+| Agente | Modelo | Para qué |
+| --- | --- | --- |
+| `programador` | Sonnet, `medium` | Implementa un brief cerrado |
+| `revisor` | Haiku, `medium` | Corre pruebas y compara con el brief |
+| `seguridad` | Opus, `high` | Revisa dinero, cuentas, permisos y datos sin haber visto cómo se hizo |
+| `experto` | Opus, `high` | Un problema que resistió dos intentos |
+
+La sesión principal, con Opus en `medium`, piensa, decide el diseño y comprueba. Lo chico lo hace sola: cada agente gasta cupo aparte.
+
+**Aviso de `/clear`**
+
+Un script local te avisa cuando corriges dos veces seguidas lo mismo, cuando hay seis errores en un turno o cuando la conversación pasa de unos 120 mil tokens. No llama a ningún modelo ni manda datos. Se ajusta con `MAESTRA_AVISO_TOKENS` y se apaga con `MAESTRA_AVISO_CLEAR=0`.
 
 **Núcleo de otros autores**, que se instala solo: superpowers, ponytail, impeccable, una selección de Emil Kowalski, frontend-design, security-guidance, security-audit de Cloudflare y Playwright.
 
@@ -76,7 +104,9 @@ bash ../claude-maestra/scripts/instalar.sh --paquete 3d
 | `experimental` | Sculta. Proyecto de semanas de vida y autor anónimo |
 | `video` | HyperFrames, Remotion, Earshot |
 | `juegos` | Unity, Godot, Godogen. Pide `--motor unity` o `--motor godot` |
-| `negocio` | SEO, conversión, textos, precios |
+| `backend` | Skills oficiales de Supabase |
+| `pagos` | Plugin oficial de Mercado Pago |
+| `negocio` | SEO, conversión, textos, precios, psicología de compra |
 | `movil` | Expo |
 
 `instalar.sh --lista` muestra el detalle, `--simular` enseña los comandos sin ejecutarlos y `--desinstalar` los quita.
@@ -89,11 +119,15 @@ bash ../claude-maestra/scripts/instalar.sh --paquete 3d
 - Impeccable descarga su motor la primera vez y comprueba su hash.
 - Security-guidance lee cada mensaje que envías, prepara un entorno de Python la primera vez y pide a Claude que revise tus cambios al terminar, lo que gasta parte de tu uso.
 - Playwright usa `@playwright/mcp@latest`, así que esa pieza sí se actualiza sola.
+- Mercado Pago (paquete `pagos`) revisa con un script local cada lectura y edición, y se conecta a su servidor. Instálalo solo en la tienda que lo usa. SkillSpector le marca hallazgos altos; se leyeron sus dos hooks y su conexión, no todo lo demás.
+- El aviso de `/clear` lee el archivo local de la sesión para contar correcciones, errores y tokens.
 - Ponytail guarda un registro local de tareas en `~/.config/ponytail/`. Se apaga con `claude plugin configure ponytail@claude-maestra`.
 - `scripts/revisar-skill.sh <carpeta o URL>` sirve para revisar otras skills antes de instalarlas.
 
 ## Lo que no incluye
 
+- [EA](https://github.com/mattpocock/skills), porque reparte el trabajo a su manera y choca con la jerarquía de este kit.
+- [Last 30 Days](https://github.com/mvanhorn/last30days-skill). Sirve para investigar un tema, pero puede pedir las cookies de tu navegador para leer X. Si lo instalas aparte, di que no.
 - Quitamarcas de IA, trucos contra detectores y activadores de software.
 - Clonadores de apps.
 - Intermediarios «gratis e ilimitados» para modelos. Reciben tu código y tus claves.
@@ -118,6 +152,12 @@ claude plugin eval /tmp/maestra-eval --ablation none
 
 Los casos comprueban que cada pedido active la skill correcta y que cinco pedidos comunes no activen ninguna. Las plantillas 3D se prueban con `evals/visor/prueba.mjs`; el uso está al inicio del archivo.
 
+```
+node evals/aviso-clear.mjs         # aviso de /clear, con conversaciones simuladas
+bash evals/reservas.sh             # reservas.sql en un Postgres desechable
+node evals/efectos/prueba.mjs      # muestra de la cafetería; pide playwright
+```
+
 ## Desinstalar
 
 ```
@@ -127,7 +167,7 @@ claude plugin prune
 
 ## English
 
-A Spanish-first Claude Code kit. One router skill picks the right tool for visual direction, web 3D, security and delivery, so overlapping skills stop competing. Third-party plugins are linked, not copied, and pinned to specific commits. Skills trigger in Spanish and English. Install with the two commands at the top; add project-scoped packs with `scripts/instalar.sh --paquete <name>`.
+A Spanish-first Claude Code kit. One router skill picks the right tool for visual direction, light effects, backend, security and delivery, so overlapping skills stop competing. It splits work between models (Opus plans, Sonnet builds, Haiku checks, a clean Opus reviews security) and warns you when it is time to `/clear`. Third-party plugins are linked, not copied, and pinned to specific commits. Skills trigger in Spanish and English. Install with the two commands at the top; add project-scoped packs with `scripts/instalar.sh --paquete <name>`.
 
 ## Licencia
 

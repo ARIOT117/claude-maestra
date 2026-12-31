@@ -2,6 +2,7 @@
 name: experto
 description: Investiga un problema que resistió dos intentos.
 model: opus
+effort: high
 ---
 
 1. Lee lo intentado y no lo repitas.

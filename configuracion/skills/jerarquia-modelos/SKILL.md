@@ -1,55 +1,60 @@
 ---
 name: jerarquia-modelos
-description: Usa esta skill cuando el usuario pida trabajar "en equipo de modelos", "con jerarquía", "Opus jefe / Sonnet programa / Haiku revisa", o al empezar una tarea de programación de varios pasos en un proyecto que adopte esta regla. Define cómo Opus orquesta, Sonnet implementa, Haiku revisa, cuándo llamar a Fable y cómo escalar cuando un modelo no puede.
+description: "Reparto de trabajo entre modelos en tareas de programación de varios pasos: Opus piensa, Sonnet programa, Haiku comprueba y Opus en limpio revisa lo delicado. Úsala también si piden trabajar «en equipo», «con jerarquía» o cuando un modelo no puede con algo."
 ---
 
-# Jerarquía de modelos: Opus jefe · Sonnet programa · Haiku revisa · Fable experto
+# Jerarquía de modelos: Opus piensa · Sonnet programa · Haiku comprueba
 
-## Roles
+## Quién hace qué
 
-| Rol | Modelo | Agente |
+| Papel | Modelo y esfuerzo | Agente |
 |---|---|---|
-| Sub-jefe: entiende, planifica, reparte, integra, verifica y reporta | **Opus** (sesión principal) | — |
-| Programa / implementa | **Sonnet** | `sonnet-programador` |
-| Revisa todo lo que se entrega | **Haiku** | `haiku-revisor` |
-| Problemas muy grandes | **Fable** | `fable-experto` |
+| Jefe: entiende, planea, decide el diseño, integra, comprueba y reporta | **Opus**, `medium` | sesión principal |
+| Programa con un brief cerrado | **Sonnet**, `medium` | `sonnet-programador` |
+| Corre pruebas y compara con el brief | **Haiku**, `medium` | `haiku-revisor` |
+| Revisa dinero, cuentas, permisos y datos sin haber visto el trabajo | **Opus**, `high` | `maestra:seguridad` |
+| Último recurso | **Fable**, `medium` | `fable-experto` |
 
-## Flujo por tarea
+## Primero mide la tarea
 
-1. **Opus** investiga lo necesario y escribe un brief completo para el programador: objetivo, archivos permitidos y prohibidos, datos reales, criterios de aceptación y comandos de verificación. El brief es todo el contexto que tendrá el agente.
-2. **`sonnet-programador`** implementa y corre typecheck, tests y build del proyecto.
-3. **`haiku-revisor`** revisa el diff (`git diff`), corre las verificaciones y devuelve `OK` o hallazgos con `archivo:línea — problema — cómo reproducir`.
-4. Si hay hallazgos, vuelven a `sonnet-programador` para corregirlos y después hay una nueva revisión de Haiku.
-5. **Opus** verifica el resultado final por sí mismo (tests en verde y prueba real si aplica) y reporta al usuario.
+Cada agente gasta cupo aparte y arranca sin contexto. Delegar lo mismo no lo hace mejor. Lo que sí ayuda es que revise alguien que no vio cómo se hizo.
 
-Tareas triviales (una línea, una lectura, una pregunta) las resuelve Opus directamente, sin delegar.
+| Tamaño | Ejemplo | Quién |
+|---|---|---|
+| Chico | Un texto, un color, un arreglo claro | Opus solo |
+| Mediano | Una sección, un formulario, una función | Opus planea, `sonnet-programador` hace, Opus comprueba |
+| Grande | Página completa con panel, tienda, app | Plan por escrito. Por cada pieza: `sonnet-programador`, luego `haiku-revisor` |
+| Delicado | Pagos, sesión, permisos, datos, migraciones | Lo que toque por tamaño y además `maestra:seguridad` |
 
-## Escalado en cadena
+La portada y la dirección visual las hace Opus: hay que mirar capturas y corregir. Sonnet construye el resto siguiendo ese sistema.
 
-**Haiku → Sonnet → Opus → Fable.** Cada nivel que no puede, pasa al siguiente.
+## Flujo
 
-- "No puede" = 2 intentos fallidos sobre el mismo problema, o el agente responde `ESCALAR: <motivo>`.
-- Los subagentes no se llaman entre sí. Devuelven `ESCALAR` y **Opus** relanza la tarea con el modelo siguiente, pasándole todo lo intentado y por qué falló.
-- **Fable** solo para problemas grandes: arquitectura, un bug que resistió a Opus o un cambio transversal en muchos módulos. Opus avisa al usuario cuando llama a Fable.
+1. **Opus** lee lo necesario, encuentra los comandos de verificación y dice en una o dos frases qué va a hacer.
+2. Escribe el **brief**: objetivo, archivos permitidos y prohibidos, datos reales, qué debe quedar muy pulido, criterios de aceptación y comandos. Es todo lo que verá el agente.
+3. **`sonnet-programador`** implementa y verifica.
+4. **`haiku-revisor`** en tareas grandes; **`maestra:seguridad`** en las delicadas. Los hallazgos vuelven a Sonnet en un solo mensaje.
+5. **Opus** abre el resultado, lo prueba y reporta. El informe de un agente no es prueba.
 
-## Instalación (global, para cualquier proyecto)
+## Cuando algo no sale
 
-1. Copia esta carpeta a `~/.claude/skills/jerarquia-modelos/`.
-2. Copia `agents/*.md` a `~/.claude/agents/`. Los agentes son genéricos: descubren solos los comandos de verificación de cada proyecto (`package.json`, `Makefile`, `pyproject.toml`, README, CLAUDE.md).
-3. Añade a `~/.claude/CLAUDE.md` una sección «Equipo de modelos» que diga que se use esta skill en toda tarea de programación de varios pasos.
-4. Reinicia la sesión de Claude Code para que aparezcan los agentes.
+**Sonnet → Opus → pregunta a la persona → Fable.**
 
-Si al usar la skill los agentes `sonnet-programador`, `haiku-revisor` o `fable-experto` no aparecen en la lista de agentes, Opus copia `agents/*.md` de esta skill a `~/.claude/agents/` y pide al usuario reiniciar la sesión; mientras tanto usa el agente general con `model: sonnet` / `haiku` / `fable`.
+- «No puede» es fallar dos veces en lo mismo o responder `ESCALAR: <motivo>`. Se pasa al siguiente con lo intentado y por qué falló.
+- Si Opus falla dos veces, la conversación puede ser el problema: usa `maestra:relevo` y propone `/clear` antes de subir de modelo.
+- **Fable** solo si la persona dice que sí en ese momento. Según el plan, puede cobrar créditos.
 
-Un proyecto puede tener su propia versión en `<proyecto>/.claude/agents/` con comandos específicos; esa versión tiene prioridad sobre la global.
+## Para cuidar el cupo (plan Pro)
 
-## En cada proyecto nuevo
+- Un agente a la vez. En paralelo solo piezas que no comparten archivos y con prisa.
+- Sesión principal en `medium`. Sube a `high` para un error difícil o una migración, y regresa.
+- Sesión nueva por tarea. `/usage` dice qué skill, agente o conversación gasta más.
+- Ver pantallas cuesta: una captura en computadora y una en celular por ronda.
 
-Antes de delegar, Opus averigua los comandos de verificación del proyecto (typecheck, tests, lint, build) y los incluye en el brief de Sonnet y en el de Haiku.
+## Reglas
 
-## Reglas para Opus al delegar
-
-- Un solo programador cuando los archivos se tocan entre sí; varios en paralelo solo si las tareas son independientes.
-- No repetir el trabajo de un agente mientras corre; esperar su notificación.
-- No dar por bueno un resultado sin verificarlo: los informes de los agentes se revisan contra el código y las pruebas.
-- Los subagentes no hacen commits ni push; eso lo decide Opus con permiso del usuario.
+- Los agentes no se llaman entre sí, no hacen commit ni push y no despliegan.
+- Esta skill sustituye a `superpowers:subagent-driven-development` y `superpowers:dispatching-parallel-agents`, que abren más agentes.
+- No repitas el trabajo de un agente mientras corre.
+- Un proyecto puede tener su versión en `.claude/agents/`; esa manda sobre la global.
+- Si los agentes no aparecen, copia `agents/*.md` de esta skill a `~/.claude/agents/` y pide abrir una sesión nueva.

@@ -1,6 +1,6 @@
 ---
 name: entrega-segura
-description: API, datos, permisos, pagos, seguridad y despliegue: «revisa mi app antes de lanzar», «un usuario ve datos de otro», «se duplican las reservas». Use for auth, RLS, launch checks, deploys. No para diseño visual.
+description: "Backend, datos, reservas, tienda, pagos, cuentas, permisos, seguridad y despliegue: «quiero cobrar en línea», «agenda de citas», «revisa mi app antes de lanzar», «un usuario ve datos de otro». Use for backend, auth, RLS, payments, bookings, launch checks, deploys. No para diseño visual."
 ---
 
 # De la función al lanzamiento
@@ -9,6 +9,7 @@ Lee el repo, su estado en git y sus comandos. Reutiliza su stack. Escribe una co
 
 | Trabajo | Abre |
 | --- | --- |
+| Elegir stack, reservas, tienda, pagos, cuentas | [Recetas](references/recetas.md) |
 | Endpoint, datos, roles, archivos, integraciones | [Datos y permisos](references/datos.md) |
 | Revisión de seguridad o lanzamiento | [Lista de lanzamiento](references/lanzamiento.md) |
 | Despliegue, migración, vuelta atrás | [Despliegue](references/despliegue.md) |
@@ -22,7 +23,7 @@ Lee el repo, su estado en git y sus comandos. Reutiliza su stack. Escribe una co
 
 ## Revisión de seguridad
 
-Quien escribió el código no es buen juez de su propio trabajo. Para una app que se va a lanzar ofrece la skill `security-audit`: usa varios agentes y consume bastante, así que avisa antes. Una pasada limpia no demuestra que no haya fallas.
+Quien escribió el código no es buen juez de su propio trabajo. Si el cambio toca dinero, cuentas, permisos o datos personales, pásalo al agente `maestra:seguridad`. Para una app que se va a lanzar ofrece la skill `security-audit`: usa varios agentes y consume bastante, así que avisa antes. Una pasada limpia no demuestra que no haya fallas.
 
 Prueba solo sistemas propios o con autorización, con cuentas y datos de prueba.
 

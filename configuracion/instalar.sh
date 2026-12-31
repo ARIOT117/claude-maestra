@@ -1,18 +1,22 @@
 #!/usr/bin/env bash
-# Deja un equipo con los mismos plugins, skills, agentes y reglas. Nunca pisa archivos tuyos.
+# Deja un equipo con los mismos plugins, skills, agentes y reglas. No pisa archivos tuyos; con --actualizar
+# renueva la jerarquía y sus agentes, y guarda antes una copia.
 set -euo pipefail
 
 AQUI=$(cd "$(dirname "$0")" && pwd)
 DEST=${CLAUDE_CONFIG_DIR:-$HOME/.claude}
 # Con red lenta, 120 s no alcanzan para clonar un marketplace.
 export CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS=${CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS:-300000}
-SIM=0
-case ${1:-} in
-  "") ;;
-  --simular) SIM=1 ;;
-  *) echo "Uso: instalar.sh [--simular]  (destino: \$CLAUDE_CONFIG_DIR o ~/.claude)"
-     case $1 in --ayuda|-h|--help) exit 0 ;; *) exit 2 ;; esac ;;
-esac
+SIM=0; ACT=0
+for a in "$@"; do
+  case $a in
+    --simular) SIM=1 ;;
+    --actualizar) ACT=1 ;;
+    *) echo "Uso: instalar.sh [--simular] [--actualizar]  (destino: \$CLAUDE_CONFIG_DIR o ~/.claude)"
+       echo "  --actualizar  renueva jerarquia-modelos y sus agentes; lo anterior queda en ~/.claude/respaldo-maestra/"
+       case $a in --ayuda|-h|--help) exit 0 ;; *) exit 2 ;; esac ;;
+  esac
+done
 
 if [ "$SIM" = 0 ]; then
   for c in claude node git; do
@@ -77,10 +81,22 @@ copiar() { # origen destino
   fi
 }
 
+# Como copiar, pero con --actualizar guarda lo anterior y pone lo nuevo. Solo para archivos propios del kit.
+RESP="$DEST/respaldo-maestra/$(date +%Y%m%d-%H%M%S)"
+renovar() { # origen destino
+  if [ "$ACT" = 1 ] && [ -e "$2" ] && ! LC_ALL=C diff -rq "$1" "$2" >/dev/null 2>&1; then
+    if [ "$SIM" = 1 ]; then echo "[simular] renovar -> $2 (copia en $RESP)"; return 0; fi
+    local r="$RESP/${2#"$DEST"/}"
+    mkdir -p "$(dirname "$r")" && mv "$2" "$r" && cp -R "$1" "$2" && echo "Renovado: $2"
+  else
+    copiar "$1" "$2"
+  fi
+}
+
 copiar "$AQUI/CLAUDE.md" "$DEST/CLAUDE.md" || fallo CLAUDE.md
-copiar "$AQUI/skills/jerarquia-modelos" "$DEST/skills/jerarquia-modelos" || fallo jerarquia-modelos
+renovar "$AQUI/skills/jerarquia-modelos" "$DEST/skills/jerarquia-modelos" || fallo jerarquia-modelos
 for a in "$AQUI"/skills/jerarquia-modelos/agents/*.md; do
-  copiar "$a" "$DEST/agents/${a##*/}" || fallo "${a##*/}"
+  renovar "$a" "$DEST/agents/${a##*/}" || fallo "${a##*/}"
 done
 
 # Baja solo las carpetas pedidas, en el commit fijado.
@@ -108,6 +124,27 @@ while read -r nombre repo ruta commit _; do
   copiar "$r/$ruta" "$d" || fallo "$nombre"
 done < "$AQUI/skills.txt"
 
+# --- skills que se usan a mano ---
+# Solo agrega las que no tengas configuradas; el resto de settings.json queda igual.
+manuales() {
+  node -e '
+    const fs = require("fs"), [lista, archivo, sim, resp] = process.argv.slice(1);
+    const nombres = fs.readFileSync(lista, "utf8").split("\n").filter(l => l && !l.startsWith("#")).map(l => l.split(" ")[0]);
+    const antes = fs.existsSync(archivo) ? fs.readFileSync(archivo, "utf8") : "{}";
+    const s = JSON.parse(antes), o = s.skillOverrides || {};
+    const faltan = nombres.filter(n => !(n in o));
+    if (!faltan.length) { console.log("Skills manuales: ya estaban."); process.exit(0); }
+    if (sim === "1") { console.log("[simular] solo con /nombre: " + faltan.join(", ")); process.exit(0); }
+    for (const n of faltan) o[n] = "user-invocable-only";
+    s.skillOverrides = o;
+    if (antes !== "{}") { fs.mkdirSync(resp, { recursive: true }); fs.writeFileSync(resp + "/settings.json", antes, { mode: 0o600 }); }
+    fs.writeFileSync(archivo, JSON.stringify(s, null, 2) + "\n");
+    console.log("Solo con /nombre: " + faltan.join(", "));
+  ' "$AQUI/skills-manuales.txt" "$DEST/settings.json" "$SIM" "$RESP"
+}
+manuales || fallo settings.json
+
+[ ! -d "$RESP" ] || echo "Lo anterior quedó en $RESP"
 [ -z "$DISTINTOS" ] || printf 'No se instalaron porque ya tienes una versión distinta:%b\n' "$DISTINTOS"
 if [ -n "$FALLOS" ]; then echo "Fallaron:$FALLOS" >&2; exit 1; fi
 echo "Listo. Abre una sesión nueva de Claude Code."

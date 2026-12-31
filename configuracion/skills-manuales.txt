@@ -1,0 +1,17 @@
+# Skills que siguen instaladas pero ya no se cargan solas: se usan escribiendo /nombre.
+# instalar.sh las marca como "user-invocable-only" en skillOverrides de settings.json, solo si no elegiste otra cosa.
+# nombre  motivo
+animate-expo solo para apps Expo
+animation-vocabulary consulta puntual
+apple-design estilo propio de Apple
+ask-emil preguntas al autor
+ask-sonner una sola librería
+find-skills buscar skills nuevas
+improve-animations la cubre emil
+investigate-first la cubre superpowers:systematic-debugging
+lean-build la cubre ponytail
+learn-taste se corre una vez
+pick-ui-library decisión de una vez por proyecto
+prototype bocetos sueltos
+remove-animations limpieza puntual
+verify-and-stop la cubre superpowers:verification-before-completion

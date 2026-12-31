@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Café de olla: ejemplo de atmósfera</title>
+<!-- Ejemplo de claude-maestra. Negocio, precios y horario inventados.
+     Objeto propio: la taza de peltre. El azul moteado, el borde negro y el rojo de cocina salen de ella. -->
+<link rel="preload" as="image" href="taza.webp">
+<style>
+@font-face{font-family:Corben;font-weight:700;font-display:swap;src:url(fuentes/corben-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Cabin;font-weight:400 700;font-display:swap;src:url(fuentes/cabin-latin-wght-normal.woff2) format('woff2')}
+:root{
+  --cocina:#7a2216; --cocina-honda:#5d170e; --peltre:#0f2f5f; --mota:#dfe6ee; --borde:#080a10;
+  --masa:#fbf3ea; --maiz:#f4bf45; --tinta:#2a0d07;
+  --titulo:Corben,Georgia,serif; --texto:Cabin,system-ui,sans-serif;
+  --lado:clamp(1.25rem,5vw,5.5rem);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.125rem/1.55 var(--texto);color:var(--masa);background:var(--cocina)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--maiz);outline-offset:4px;border-radius:4px}
+h1,h2{font-family:var(--titulo);font-weight:700;text-wrap:balance;letter-spacing:-.025em}
+
+.portada{position:relative;min-height:100svh;overflow:hidden;display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto 1fr;
+  background:radial-gradient(60% 75% at 74% 62%,#a13421 0,transparent 70%),linear-gradient(var(--cocina),var(--cocina-honda))}
+.barra{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem var(--lado);position:relative;z-index:3}
+.marca{font-family:var(--titulo);font-weight:700;font-size:1.35rem;text-decoration:none}
+.barra nav{display:flex;gap:1.75rem}
+.barra nav a{text-underline-offset:.35em;text-decoration-thickness:1px;padding:.5rem 0}
+.dicho{align-self:center;padding:0 0 9vh var(--lado)}
+h1{font-size:clamp(2.9rem,6.7vw,7rem);line-height:1.02}
+.dicho p{max-width:27em;margin:1.75rem 0 2.25rem;font-size:1.25rem}
+.boton{position:relative;z-index:3;display:inline-block;background:var(--maiz);color:var(--tinta);font-weight:650;text-decoration:none;padding:.95rem 1.6rem;border-radius:.6rem;transition:background-color .15s}
+.boton:hover{background:#ffd36c}
+.mesa{position:relative;align-self:end;justify-self:center;width:min(100%,86svh);margin:0 2vw -3.5vh -4vw}
+.mesa img{display:block;width:100%;height:auto;position:relative;filter:drop-shadow(0 34px 30px rgb(40 6 2 / .55))}
+/* El canvas nace en la superficie del café y sube hasta salir de la portada. */
+.vapor{position:absolute;z-index:2;left:-38%;width:150%;bottom:70%;height:min(130%,82svh);pointer-events:none}
+.pausa{position:absolute;z-index:3;left:var(--lado);bottom:1.4rem;font:inherit;font-size:1rem;color:var(--masa);background:none;border:0;padding:.6rem 0;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px;cursor:pointer}
+.pausa[hidden]{display:none}
+
+.carta{position:relative;background:var(--peltre);border-top:18px solid var(--borde);box-shadow:inset 0 3px 0 #5f7ba6;padding:clamp(4rem,9vw,8rem) var(--lado);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem)}
+.carta::before{content:'';position:absolute;inset:0;background:url(motas.svg);-webkit-mask:linear-gradient(90deg,#000 12%,transparent 40%);mask:linear-gradient(90deg,#000 12%,transparent 40%)}
+.carta>*{position:relative}
+.carta h2{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1.05;align-self:start;background:var(--peltre);padding:.1em .25em .2em 0;justify-self:start;border-radius:.2em;margin-left:-.18em;padding-left:.18em}
+.carta ul{list-style:none;padding:0}
+.carta li{display:grid;grid-template-columns:1fr auto;gap:.1rem 1.5rem;padding:1.35rem 0;border-bottom:1px solid #3d5987}
+.carta li:first-child{padding-top:0}
+.carta b{font-size:1.5rem;font-weight:650;line-height:1.25}
+.carta .precio{font-size:1.5rem;font-variant-numeric:tabular-nums;color:var(--maiz)}
+.carta span{grid-column:1;color:#ccd8ea}
+
+.visita{padding:clamp(4rem,8vw,7rem) var(--lado) 3rem;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,6vw,6rem)}
+.visita h2{font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.1}
+.visita p{max-width:32em;font-size:1.25rem}
+.visita p+p{margin-top:1rem}
+.nota{grid-column:1/-1;font-size:1rem;color:#f0cfc3;margin-top:2rem}
+
+@media (max-width:760px){
+  .portada{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}
+  .barra nav a:first-child{display:none}
+  .dicho{padding:1.25rem var(--lado) 0;align-self:start}
+  h1{font-size:clamp(2.7rem,13.2vw,4rem)}
+  .dicho p{font-size:1.125rem;margin:1.1rem 0 1.5rem}
+  .mesa{width:min(92%,48svh);margin:6.5rem auto -1.5rem;justify-self:center}
+  .dicho{position:relative;z-index:3}
+  .vapor{left:-30%;width:160%;height:135%}
+  .pausa{left:auto;right:var(--lado);bottom:.6rem;padding:.4rem .9rem;background:var(--cocina-honda);border-radius:.5rem}
+  .carta,.visita{grid-template-columns:1fr}
+  .carta::before{-webkit-mask:linear-gradient(#000 40px,transparent 130px);mask:linear-gradient(#000 40px,transparent 130px)}
+}
+@media (max-height:620px) and (min-width:761px){.portada{min-height:620px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="portada">
+  <div class="barra">
+    <a class="marca" href="#">La Olla Azul</a>
+    <nav aria-label="Secciones"><a href="#carta">Carta</a><a href="#visita">Horario y dirección</a></nav>
+  </div>
+  <div class="dicho">
+    <h1>El café que se huele desde la calle</h1>
+    <p>Café de olla con canela y piloncillo. Lo ponemos a hervir a las seis y se sirve hasta que se acaba.</p>
+    <a class="boton" href="#carta">Ver qué hay hoy</a>
+  </div>
+  <div class="mesa">
+    <canvas class="vapor" aria-hidden="true"></canvas>
+    <img src="taza.webp" width="1145" height="995" alt="Taza de peltre azul moteado, llena de café" fetchpriority="high">
+  </div>
+  <button class="pausa" type="button" hidden>Detener el vapor</button>
+</header>
+
+<main>
+  <section class="carta" id="carta">
+    <h2>Hoy hay</h2>
+    <ul>
+      <li><b>Café de olla</b><b class="precio">$38</b><span>Canela, piloncillo y cáscara de naranja</span></li>
+      <li><b>Café con leche</b><b class="precio">$48</b><span>Mitad y mitad, leche entera o de avena</span></li>
+      <li><b>Chocolate de metate</b><b class="precio">$52</b><span>En agua o en leche, batido a mano</span></li>
+      <li><b>Concha</b><b class="precio">$22</b><span>Vainilla o chocolate, sale del horno a las siete</span></li>
+      <li><b>Burrito de machaca</b><b class="precio">$45</b><span>Con huevo y chile verde</span></li>
+    </ul>
+  </section>
+  <section class="visita" id="visita">
+    <h2>Abrimos temprano</h2>
+    <div>
+      <p>Lunes a sábado, de 7:00 a 13:00.</p>
+      <p>Calle de Ejemplo 123, esquina con la panadería.</p>
+    </div>
+    <p class="nota">Página de muestra: el negocio, los precios y la dirección no son reales.</p>
+  </section>
+</main>
+
+<script src="../atmosfera.js"></script>
+<script>
+  const vapor = Atmosfera(document.querySelector('.vapor'), {
+    tipo: 'vapor', origen: [0.5, 0.93], ancho: 0.2, alto: 0.93, color: '#fff3e4', fuerza: 0.95
+  });
+  const boton = document.querySelector('.pausa');
+  if (vapor.enMovimiento || (vapor.activa && !matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    let quieto = false;
+    boton.hidden = false;
+    boton.addEventListener('click', () => {
+      quieto = !quieto;
+      quieto ? vapor.pausar() : vapor.seguir();
+      boton.textContent = quieto ? 'Mover el vapor' : 'Detener el vapor';
+    });
+  }
+</script>
+</body>
+</html>
