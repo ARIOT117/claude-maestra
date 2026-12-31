@@ -45,7 +45,7 @@ bash claude-maestra/configuracion/instalar.sh
 - Los plugins sí quedan encendidos o apagados como dice [`plugins.txt`](configuracion/plugins.txt), aunque antes los tuvieras de otra forma.
 - Las skills de [`skills.txt`](configuracion/skills.txt) se bajan de su repo en un commit fijado; aquí no hay copia. A `thermo-nuclear-code-quality-review` se le quita `disable-model-invocation` para que Claude pueda usarla solo.
 - Varios plugins de `plugins.txt` son de otros autores, no están fijados a un commit y no pasaron por la revisión descrita en [Seguridad](#seguridad). Lee la lista antes de instalar.
-- Para la memoria de proyecto, escribe la carpeta de tu bóveda de Obsidian en `~/.claude/obsidian-vault-path`.
+- Para [retomar donde te quedaste](#qué-trae), escribe la carpeta de tu bóveda de Obsidian en `~/.claude/obsidian-vault-path`.
 
 ## Qué trae
 
@@ -57,7 +57,7 @@ bash claude-maestra/configuracion/instalar.sh
 | `direccion-visual` | Decide composición, color, tipografía y movimiento a partir del giro del negocio. Trae cinco efectos ligeros (vapor, humo, brasas, polvo y agua) y las señales típicas de diseño hecho con IA |
 | `visor-3d` | Dos plantillas probadas: visor de producto y escena movida por scroll |
 | `entrega-segura` | Qué usar según el proyecto, reservas sin traslapes para Supabase, pagos, cuentas, permisos, datos, lista de lanzamiento con cómo comprobar cada punto, despliegue |
-| `relevo` | Deja una nota corta para seguir en una conversación limpia |
+| `relevo` | Guarda en Obsidian, o en el proyecto, dónde quedó el trabajo |
 | `configurar` | Ajuste inicial, solo cuando la llamas |
 
 **Agentes**
@@ -70,6 +70,16 @@ bash claude-maestra/configuracion/instalar.sh
 | `experto` | Opus, `high` | Un problema que resistió dos intentos |
 
 La sesión principal, con Opus en `medium`, piensa, decide el diseño y comprueba. Lo chico lo hace sola: cada agente gasta cupo aparte.
+
+**Retomar donde te quedaste**
+
+Al abrir una sesión o hacer `/clear`, un script local lee la sección «Dónde nos quedamos» de la nota del proyecto y se la pasa a Claude. Escribes «sigamos» y continúa, sin explicar todo de nuevo. También le dice qué cambió en git desde esa nota.
+
+1. Escribe la carpeta de tu bóveda en `~/.claude/obsidian-vault-path`.
+2. La nota va en `10 - Proyectos/<Proyecto>/<Proyecto>.md`. El nombre se compara con el de la carpeta del proyecto sin contar mayúsculas, acentos ni guiones.
+3. `/maestra:relevo` actualiza la sección, o crea la nota si no existe. El resto de la nota no se toca.
+
+Carga como máximo 3,500 caracteres y no abre otras notas. Sin Obsidian usa `.claude/relevo.md` del proyecto. Si cierras sin hacer relevo, la nota queda como estaba la última vez. Se apaga con `MAESTRA_RETOMAR=0`.
 
 **Aviso de `/clear`**
 
@@ -120,6 +130,7 @@ bash ../claude-maestra/scripts/instalar.sh --paquete 3d
 - Security-guidance lee cada mensaje que envías, prepara un entorno de Python la primera vez y pide a Claude que revise tus cambios al terminar, lo que gasta parte de tu uso.
 - Playwright usa `@playwright/mcp@latest`, así que esa pieza sí se actualiza sola.
 - Mercado Pago (paquete `pagos`) revisa con un script local cada lectura y edición, y se conecta a su servidor. Instálalo solo en la tienda que lo usa. SkillSpector le marca hallazgos altos; se leyeron sus dos hooks y su conexión, no todo lo demás.
+- Lo que se lee de Obsidian entra a la conversación con Claude, como cualquier archivo que abra. No guardes claves en esa sección; `relevo` rechaza las que reconoce.
 - El aviso de `/clear` lee el archivo local de la sesión para contar correcciones, errores y tokens.
 - Ponytail guarda un registro local de tareas en `~/.config/ponytail/`. Se apaga con `claude plugin configure ponytail@claude-maestra`.
 - `scripts/revisar-skill.sh <carpeta o URL>` sirve para revisar otras skills antes de instalarlas.
@@ -154,6 +165,7 @@ Los casos comprueban que cada pedido active la skill correcta y que cinco pedido
 
 ```
 node evals/aviso-clear.mjs         # aviso de /clear, con conversaciones simuladas
+node evals/retomar.mjs             # Obsidian, con una bóveda de mentira
 bash evals/reservas.sh             # reservas.sql en un Postgres desechable
 node evals/efectos/prueba.mjs      # muestra de la cafetería; pide playwright
 ```

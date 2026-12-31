@@ -1,6 +1,9 @@
 {
-  "description": "Avisa cuando conviene cerrar la conversación con /clear.",
+  "description": "Retoma el proyecto donde se quedó y avisa cuando conviene hacer /clear.",
   "hooks": {
+    "SessionStart": [
+      { "matcher": "startup|clear", "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/retomar.mjs"], "timeout": 10 }] }
+    ],
     "UserPromptSubmit": [
       { "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/aviso-clear.mjs"], "timeout": 5 }] }
     ],
