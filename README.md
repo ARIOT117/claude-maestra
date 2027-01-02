@@ -40,7 +40,7 @@ bash claude-maestra/configuracion/instalar.sh
 
 - No pisa tu `CLAUDE.md`, tus skills ni tus agentes: si ya existen y son distintos, avisa y los deja.
 - Con `--actualizar` renueva `jerarquia-modelos` y sus agentes. Lo anterior queda en `~/.claude/respaldo-maestra/`. Tu `CLAUDE.md` nunca se toca.
-- Está pensado para un plan con cupo corto. claude-mem, claude-council, vercel y pr-review-toolkit vienen apagados: juntos suman unos 9,600 tokens fijos por sesión, según `claude plugin details`. Para usarlos en un proyecto: `claude plugin enable vercel@claude-plugins-official --scope local`.
+- Está pensado para un plan con cupo corto. claude-council, vercel y pr-review-toolkit vienen apagados porque gastan tokens fijos en cada sesión. claude-mem viene encendido: guarda el historial de tus sesiones. Si no lo quieres, `claude plugin disable claude-mem@thedotmack --scope user`. Para usar los apagados en un proyecto: `claude plugin enable vercel@claude-plugins-official --scope local`.
 - Las skills de [`skills-manuales.txt`](configuracion/skills-manuales.txt) siguen disponibles con `/nombre`, pero ya no se cargan solas. Se cambia en `/skills`.
 - Los plugins sí quedan encendidos o apagados como dice [`plugins.txt`](configuracion/plugins.txt), aunque antes los tuvieras de otra forma.
 - Las skills de [`skills.txt`](configuracion/skills.txt) se bajan de su repo en un commit fijado; aquí no hay copia. A `thermo-nuclear-code-quality-review` se le quita `disable-model-invocation` para que Claude pueda usarla solo.
