@@ -24,6 +24,7 @@ Lee el proyecto antes de preguntar. Pregunta solo lo que cambie el resultado y n
 | Videojuego | paquete `juegos`, solo el motor que se usa | `visor-3d` si es web |
 | Google, textos, precios, conversión | paquete `negocio` | `direccion-visual` para la página |
 | App móvil Expo o React Native | paquete `movil` | `emil` (`gestures`, `mobile-native`) |
+| README, subir o publicar un repo | `presentar-repo` | `humanizer-es` para el texto |
 | La conversación ya no rinde, se cierra una tarea o hay que guardar dónde quedó | `relevo` | `/clear` |
 
 `ponytail` acompaña cualquier cambio de código: solo lo necesario.

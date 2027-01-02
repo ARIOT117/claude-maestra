@@ -20,6 +20,7 @@ Antes de la primera edición de código, si la tarea crea una función, sección
 
 - Usa el objetivo real del turno, no una palabra aislada. Invoca la skill pertinente sin esperar que el usuario escriba el comando.
 - **`maestra:direccion-visual`** para diseño, tipografía y efectos; **`maestra:entrega-segura`** para backend, reservas, pagos, cuentas y despliegue. Si un encargo mezcla varias, empieza por `maestra:maestra`. No cargues ninguna para cambios triviales.
+- **`maestra:presentar-repo`** al crear o publicar un repo, o al rehacer su README: encabezado centrado con insignias, capturas reales y tablas, no solo texto e imágenes.
 - Páginas de negocio: el diseño sale del giro y de sus objetos reales. Un solo efecto ligero, tipografía distinta a la del proyecto anterior y versión cuidada para celular. **`maestra:visor-3d`** solo si se pide 3D.
 - Si el usuario pide ver o aprobar la propuesta antes, detente ahí. Si el diseño ya está aprobado, reutilízalo.
 - Reportes en español: `humanizer-es` (español de México).

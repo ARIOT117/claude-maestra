@@ -1,4 +1,20 @@
+<div align="center">
+
 # Claude Maestra
+
+**Kit en español para Claude Code: una sola skill elige la herramienta correcta**
+
+![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat&logo=claude&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=flat&logo=nodedotjs&logoColor=white)
+![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat&logo=gnubash&logoColor=white)
+![Versión 0.4.0](https://img.shields.io/badge/versión-0.4.0-2a479a?style=flat)
+![Licencia MIT](https://img.shields.io/badge/licencia-MIT-2ea44f?style=flat)
+
+[Instalar](#instalar) · [Qué trae](#qué-trae) · [Seguridad](#seguridad) · [English](#english) · [Reportar un error](https://github.com/ARIOT117/claude-maestra/issues)
+
+</div>
+
+---
 
 Un kit para Claude Code que decide qué herramienta usar en diseño, backend, seguridad y entrega, en vez de tener treinta skills compitiendo entre sí. Reparte el trabajo entre modelos y avisa cuándo conviene hacer `/clear`.
 
@@ -57,6 +73,7 @@ bash claude-maestra/configuracion/instalar.sh
 | `direccion-visual` | Decide composición, color, tipografía y movimiento a partir del giro del negocio. Trae cinco efectos ligeros (vapor, humo, brasas, polvo y agua) y las señales típicas de diseño hecho con IA |
 | `visor-3d` | Dos plantillas probadas: visor de producto y escena movida por scroll |
 | `entrega-segura` | Qué usar según el proyecto, reservas sin traslapes para Supabase, pagos, cuentas, permisos, datos, lista de lanzamiento con cómo comprobar cada punto, despliegue |
+| `presentar-repo` | Arma el README de un repo: encabezado con insignias, capturas reales, tablas y enlaces comprobados |
 | `relevo` | Guarda en Obsidian, o en el proyecto, dónde quedó el trabajo |
 | `configurar` | Ajuste inicial, solo cuando la llamas |
 
@@ -181,6 +198,16 @@ claude plugin prune
 
 A Spanish-first Claude Code kit. One router skill picks the right tool for visual direction, light effects, backend, security and delivery, so overlapping skills stop competing. It splits work between models (Opus plans, Sonnet builds, Haiku checks, a clean Opus reviews security) and warns you when it is time to `/clear`. Third-party plugins are linked, not copied, and pinned to specific commits. Skills trigger in Spanish and English. Install with the two commands at the top; add project-scoped packs with `scripts/instalar.sh --paquete <name>`.
 
+---
+
 ## Licencia
 
 El contenido propio usa [MIT](LICENSE). Cada herramienta enlazada conserva la suya: ver [CREDITOS.md](CREDITOS.md).
+
+---
+
+<div align="center">
+
+<sub>Hecho por <a href="https://github.com/ARIOT117">Diego Esparza (ARIOT117)</a> · Chihuahua, México · <a href="https://ariot117.vercel.app">Portafolio</a></sub>
+
+</div>
