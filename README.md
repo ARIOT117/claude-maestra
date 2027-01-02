@@ -104,7 +104,7 @@ Un script local te avisa cuando corriges dos veces seguidas lo mismo, cuando hay
 
 **Núcleo de otros autores**, que se instala solo: superpowers, ponytail, impeccable, una selección de Emil Kowalski, frontend-design, security-guidance, security-audit de Cloudflare y Playwright.
 
-Las skills propias ocupan unos 500 tokens fijos. Con todo el núcleo son cerca de 4,000 por sesión, según `claude plugin details`.
+Las skills y los agentes propios ocupan unos 930 tokens fijos por sesión. El núcleo de terceros suma aparte, según `claude plugin details`.
 
 ## Qué cambia
 
